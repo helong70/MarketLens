@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>股票曲线对比</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar" aria-label="股票曲线控制台">
+        <div class="toolbar-main">
+          <button id="sidebarToggle" class="sidebar-toggle icon-button" type="button" aria-label="展开侧栏" aria-controls="sidePanel" aria-expanded="false" title="展开侧栏">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+          <div>
+            <h1>股票曲线对比</h1>
+            <p id="dataMeta">正在读取本地行情数据...</p>
+          </div>
+        </div>
+        <div class="actions">
+          <label class="select-label">
+            区间
+            <select id="rangePreset">
+              <option value="1d">近1日</option>
+              <option value="7d">近7天</option>
+              <option value="1mo">近1月</option>
+              <option value="1y">1年</option>
+              <option value="3y" selected>3年</option>
+              <option value="5y">5年</option>
+              <option value="10y">10年</option>
+              <option value="all">成立</option>
+            </select>
+          </label>
+          <label class="select-label">
+            时间单位
+            <select id="timeUnit">
+              <option value="day">日</option>
+              <option value="week">周</option>
+              <option value="month">月</option>
+              <option value="year">年</option>
+            </select>
+          </label>
+          <label class="select-label">
+            视图
+            <select id="valueMode">
+              <option value="normalized">涨跌幅对比</option>
+              <option value="price">收盘价</option>
+            </select>
+          </label>
+          <button id="resetZoom" type="button" title="重置视图">重置</button>
+        </div>
+      </section>
+
+      <section class="chart-layout">
+        <aside id="sidePanel" class="side-panel" aria-label="股票选择" aria-hidden="true">
+          <div class="side-panel-header">
+            <div class="panel-title">曲线</div>
+            <button id="sidebarClose" class="sidebar-close icon-button" type="button" aria-label="收起侧栏" title="收起侧栏">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6.5 6.5l11 11M17.5 6.5l-11 11"></path>
+              </svg>
+            </button>
+          </div>
+          <form id="addSymbolForm" class="add-symbol-form">
+            <label class="add-symbol-label" for="addSymbolInput">添加股票代码</label>
+            <div class="add-symbol-row">
+              <input id="addSymbolInput" class="add-symbol-input" name="symbol" type="text" placeholder="AAPL / 600519.SS / 0700.HK" autocomplete="off">
+              <button id="addSymbolButton" class="add-symbol-button" type="submit">添加</button>
+            </div>
+            <div id="addSymbolStatus" class="add-symbol-status" aria-live="polite"></div>
+          </form>
+          <div id="seriesList" class="series-list"></div>
+        </aside>
+        <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+        <section class="chart-panel" aria-label="股票曲线图列表">
+          <div id="chartGrid" class="chart-grid"></div>
+          <div id="tooltip" class="tooltip" hidden></div>
+          <div id="emptyState" class="empty-state" hidden>请选择至少一条曲线</div>
+        </section>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

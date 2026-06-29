@@ -1,0 +1,14 @@
+{
+  "name": "index-compare",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-data.mjs",
+    "serve": "node scripts/serve.mjs",
+    "start": "npm run serve"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

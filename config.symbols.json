@@ -1,0 +1,36 @@
+{
+  "symbols": [
+    {
+      "symbol": "000001.SS",
+      "name": "上证指数"
+    },
+    {
+      "symbol": "000300.SS",
+      "name": "沪深300"
+    },
+    {
+      "symbol": "588000.SS",
+      "name": "科创指数（科创50 ETF）"
+    },
+    {
+      "symbol": "^NDX",
+      "name": "纳斯达克100"
+    },
+    {
+      "symbol": "^GSPC",
+      "name": "标普500"
+    },
+    {
+      "symbol": "3032.HK",
+      "name": "恒生科技（ETF）"
+    },
+    {
+      "symbol": "^N225",
+      "name": "日经指数"
+    },
+    {
+      "symbol": "TOPIX100.T",
+      "name": "东证指数（TOPIX 100）"
+    }
+  ]
+}
